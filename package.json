@@ -1,0 +1,30 @@
+{
+  "name": "betting-tournament",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "migrate": "node --env-file-if-exists=.env dist/cli/migrate.js",
+    "publish": "node --env-file-if-exists=.env dist/cli/publish.js",
+    "test": "node --test test/unit/*.test.cjs",
+    "test:e2e": "node --env-file-if-exists=.env --test test/e2e/leaderboard.e2e.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.1.9",
+    "@nestjs/core": "11.1.9",
+    "@nestjs/platform-express": "11.1.9",
+    "amqp-connection-manager": "5.0.0",
+    "amqplib": "0.10.9",
+    "pg": "8.16.3",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/amqplib": "0.10.8",
+    "@types/node": "22.19.1",
+    "@types/pg": "8.15.6",
+    "typescript": "5.9.3"
+  }
+}
